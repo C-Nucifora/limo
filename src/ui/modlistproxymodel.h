@@ -137,11 +137,11 @@ protected:
   bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
 
 private:
-  /*! \brief Re-applies the row filter. Uses the granular Qt 6.9+ API where
+  /*! \brief Re-applies the row filter. Uses the granular Qt 6.10+ API where
    *  available, falling back to invalidateFilter() on older Qt 6. */
   void reapplyRowFilter()
   {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
     endFilterChange(QSortFilterProxyModel::Direction::Rows);
 #else
